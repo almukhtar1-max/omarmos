@@ -1,0 +1,93 @@
+<%- include('./partials/header') %>
+
+<section class="hero">
+  <div class="container hero-content text-center text-lg-end">
+    <span class="hero-kicker"><i class="fas fa-star"></i>منصة تعليمية متكاملة</span>
+    <h1>مركز جامع عمر بن الخطاب لتعليم القرآن الكريم</h1>
+    <p>تجربة تعليم منظمة وسلسة لمتابعة الحفظ، الحضور، التقدم، الملاحظات والإعلانات في مكان واحد.</p>
+    <div class="hero-actions justify-content-center justify-content-lg-start">
+      <a href="/login" class="btn btn-warning btn-lg">الدخول إلى المنصة</a>
+      <a href="/announcements" class="btn btn-outline-light btn-lg">مشاهدة الإعلانات</a>
+    </div>
+  </div>
+</section>
+
+<section class="section-block">
+  <div class="container">
+    <h2 class="section-title text-center text-lg-end">لماذا هذه المنصة؟</h2>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-book-open"></i></div>
+          <h4>تعليم قرآني متوازن</h4>
+          <p>برامج عملية في الحفظ والمراجعة والتثبيت حسب مستوى كل طالب.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-user-graduate"></i></div>
+          <h4>إشراف تعليمي مباشر</h4>
+          <p>متابعة مستمرة من معلمين مؤهلين مع توثيق واضح لكل إنجاز.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+          <h4>لوحات متابعة فورية</h4>
+          <p>عرض منظم للحضور والتقدم والملاحظات والاختبارات بطريقة واضحة وسريعة.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<% if (announcements.length > 0) { %>
+  <% const latest = announcements[0]; %>
+  <section class="section-block announcement-spotlight pt-0">
+    <div class="container">
+      <h2 class="section-title text-center text-lg-end">الإعلان الأحدث</h2>
+      <div class="card shadow">
+        <% if (latest.imageUrl) { %>
+          <img src="<%= latest.imageUrl %>" class="card-img-top" alt="صورة الإعلان">
+        <% } %>
+        <div class="card-body">
+          <h4 class="card-title mb-3"><%= latest.title %></h4>
+          <p class="card-text mb-4"><%= latest.description %></p>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="/announcement/<%= latest._id %>" class="btn btn-primary">عرض الإعلان</a>
+            <a href="/announcements" class="btn btn-outline-primary">عرض جميع الإعلانات</a>
+          </div>
+
+          <% if (user && user.role === "admin") { %>
+            <form class="mt-3" action="/admin/announcement/delete/<%= latest._id %>" method="POST" onsubmit="return confirm('هل أنت متأكد أنك تريد حذف هذا الإعلان؟');">
+              <button type="submit" class="btn btn-danger btn-sm">
+                <i class="fas fa-trash-alt me-1"></i>حذف الإعلان
+              </button>
+            </form>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </section>
+<% } %>
+
+<section class="section-block about-section pt-0">
+  <div class="container">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-6">
+        <img src="/img/img.jpg" alt="صورة المركز" class="img-fluid about-image">
+      </div>
+      <div class="col-lg-6">
+        <h2 class="section-title mb-3">عن المركز</h2>
+        <p class="lead">نسعى إلى تقديم تعليم قرآني متميز يجمع بين الأصالة والتنظيم الرقمي الحديث لخدمة الطلاب وأولياء الأمور.</p>
+        <ul class="about-list list-unstyled mt-3">
+          <li><i class="fas fa-check-circle text-success me-2"></i>تقارير متابعة واضحة وسهلة القراءة.</li>
+          <li><i class="fas fa-check-circle text-success me-2"></i>بيئة تعليمية عربية مصممة لخدمة المستخدم.</li>
+          <li><i class="fas fa-check-circle text-success me-2"></i>إدارة مركزية دقيقة للحضور والتقدم والاختبارات.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('./partials/footer') %>

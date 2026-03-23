@@ -1,0 +1,17 @@
+<%- include('../partials/header') %>
+<div class="container mt-5">
+  <h2>إدارة الاختبارات</h2>
+
+  <a href="/admin/exams/add" class="btn btn-success mb-4">➕ إضافة اختبار جديد</a>
+
+  <form method="GET" action="/admin/exams/<%= exams.length ? exams[0]._id : '' %>">
+    <label class="form-label">اختر اختبار لعرض العلامات:</label>
+    <select class="form-select mb-3" onchange="if(this.value) location.href = '/admin/exams/' + this.value">
+      <option value="">-- اختر اختباراً --</option>
+      <% exams.forEach(e => { %>
+        <option value="<%= e._id %>"><%= e.name %> (من <%= e.totalMark %>)</option>
+      <% }) %>
+    </select>
+  </form>
+</div>
+<%- include('../partials/footer') %>

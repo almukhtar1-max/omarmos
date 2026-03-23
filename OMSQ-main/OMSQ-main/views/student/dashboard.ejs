@@ -1,0 +1,44 @@
+<%- include('../partials/header') %>
+<div class="container mt-5">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h3 class="text-center">مرحبا <%= user.name %></h3>
+        </div>
+        <div class="card-body">
+            <a href="/student/attendance" class="btn btn-info w-100 mb-3">
+                <i class="fas fa-clipboard-list me-2"></i> سجل الحضور
+            </a>
+            <a href="/student/progress" class="btn btn-info w-100 mb-3">
+                <i class="fas fa-clipboard-list me-2"></i> سجل التقدم
+            </a>
+            <a href="/student/challange" class="btn btn-info w-100 mb-3">
+                <i class="fas fa-clipboard-list me-2"></i> سجل مسابقة سورة الكهف
+            </a>
+            <a href="/student/notes" class="btn btn-info w-100 mb-3">
+                <i class="fas fa-clipboard-list me-2"></i> سجل الملاحظات
+            </a>
+            <a href="/student/exams" class="btn btn-info w-100 mb-3">
+                <i class="fas fa-clipboard-list me-2"></i> درجات الاختبارات
+            </a>
+
+            <div class="alert alert-info">
+                آخر تحديث: <%= progress[0]?.date.toLocaleDateString() %>
+            </div>
+            <div class="card-text">
+                <% progress.forEach(p => { %>
+                    <div class="mb-3">
+                        <h5><%= p.date.toLocaleDateString() %></h5>
+                        <p class="border p-3 rounded">التقدم : <br><%= p.progress %></p>
+                    </div>
+                <% }); %>
+                <% notes.forEach(n => { %>
+                    <div class="mb-3">
+                        <h5><%= n.date.toLocaleDateString() %></h5>
+                        <p class="border p-3 rounded">الملاحظات : <br> <%= n.notes %></p>
+                    </div>
+                <% }); %>
+            </div>
+        </div>
+    </div>
+</div>
+<%- include('../partials/footer') %>

@@ -1,0 +1,328 @@
+<%- include('../partials/header') %>
+
+<div class="container mt-5">
+  <div class="card shadow">
+    <div class="card-header bg-success text-white">
+      <h3 class="text-center">تسجيل التقدم الدراسي</h3>
+    </div>
+    <div class="card-body">
+
+      <!-- Select Student -->
+      <form action="/teacher/progress" method="GET" class="mb-4">
+        <div class="mb-3">
+          <label class="form-label">اختر الطالب لعرض التقدم:</label>
+          <select name="student" class="form-select" onchange="this.form.submit()">
+            <option value="">-- اختر طالباً --</option>
+            <% students.forEach(student => { %>
+              <option value="<%= student.name %>" <%= student.name === selectedStudentName ? 'selected' : '' %>>
+                <%= student.name %>
+              </option>
+            <% }); %>
+          </select>
+        </div>
+      </form>
+
+      <% if (selectedStudentName) { %>
+
+        <%
+          const takenRanges = {};
+          studentProgress.forEach(entry => {
+            const surah = entry.dropdown1;
+            const from = parseInt(entry.dropdown2, 10);
+            const to = parseInt(entry.dropdown3, 10);
+            if (surah && !isNaN(from) && !isNaN(to)) {
+              if (!takenRanges[surah]) takenRanges[surah] = [];
+              takenRanges[surah].push({ from, to });
+            }
+          });
+        %>
+
+        <!-- Progress Form -->
+        <form action="/teacher/progress" method="POST">
+          <input type="hidden" name="studentName" value="<%= selectedStudentName %>">
+
+          <div class="mb-3">
+            <label class="form-label">اختر السورة:</label>
+            <select id="dropdown1" name="dropdown1" class="form-select" required>
+              <option value="">-- اختر --</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">من الآية:</label>
+            <select id="dropdown2" name="dropdown2" class="form-select" required disabled>
+              <option value="">-- اختر السورة أولاً --</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">إلى الآية:</label>
+            <select id="dropdown3" name="dropdown3" class="form-select" required disabled>
+              <option value="">-- اختر من الآية أولاً --</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">اختر التقييم (1 - 5):</label>
+            <select name="rating" class="form-select" required>
+              <option value="">-- اختر --</option>
+              <% [1, 2, 3, 4, 5].forEach(num => { %>
+                <option value="<%= num %>"><%= num %></option>
+              <% }); %>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">ملاحظات إضافية (اختياري):</label>
+            <textarea class="form-control" name="progress" rows="4"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-success w-100">إضافة التقدم</button>
+        </form>
+
+        <!-- Progress History -->
+        <hr class="my-4">
+        <h5 class="text-secondary text-center mb-3">سجل التقدم السابق لـ <span class="colorme"><%= selectedStudentName %></span></h5>
+
+        <% if (studentProgress.length > 0) { %>
+          <ul class="list-group">
+            <% studentProgress.forEach(entry => {
+              const match = (entry.progress || '').match(/السورة: (.+?) \| من الآية: (\d+) \| إلى الآية: (\d+) \| التقييم: (\d+)/);
+              const notes = entry.progress?.split("ملاحظات إضافية:")[1]?.trim();
+            %>
+              <li class="list-group-item d-flex justify-content-between align-items-start">
+                <div>
+                  <div class="colorme"><strong>المعلم:</strong> <%= entry.teacherName %></div>
+                  <div class="colorme"><strong>التاريخ:</strong> <%= new Date(entry.date).toLocaleString('ar-EG') %></div>
+
+                  <% if (match) { %>
+                    <div class="colorme"><strong>السورة:</strong> <%= match[1] %></div>
+                    <div class="colorme"><strong>من الآية:</strong> <%= match[2] %> <strong>إلى:</strong> <%= match[3] %></div>
+                    <div class="colorme"><strong>التقييم:</strong> <%= match[4] %></div>
+                  <% } else { %>
+                    <div class="colorme text-danger">⚠️ صيغة التقدم غير معروفة</div>
+                  <% } %>
+
+                  <% if (notes) { %>
+                    <div class="colorme text-muted"><strong>ملاحظات:</strong> <%= notes %></div>
+                  <% } %>
+                </div>
+
+                <% if (user.role === 'admin') { %>
+                  <form action="/teacher/progress/delete/<%= entry._id %>" method="POST" onsubmit="return confirm('هل أنت متأكد أنك تريد حذف هذا التقدم؟');">
+                    <button type="submit" class="btn btn-danger btn-sm ms-2">حذف</button>
+                  </form>
+                <% } %>
+              </li>
+            <% }); %>
+          </ul>
+        <% } else { %>
+          <div class="alert alert-info text-center">لا يوجد تقدم مسجل لهذا الطالب بعد.</div>
+        <% } %>
+
+      <% } %>
+    </div>
+  </div>
+</div>
+
+<script>
+const className = "<%= selectedStudentClass || '' %>";
+const takenRanges = <%- JSON.stringify(takenRanges) %>;
+
+// Define surahs and verses
+  const surahsByClass = {
+    '4': [
+      'المطففين',
+      'الانفطار',
+      'التكوير',
+      'عبس',
+      'النازعات',
+      'النبأ',
+      'المرسلات',
+      'الإنسان',
+      'القيامة'
+    ],
+    '5': [
+      'المرسلات',
+      'الإنسان',
+      'القيامة',
+      'المدثر',
+      'المزمل',
+      'الجن',
+      'نوح'
+    ],
+    '6': [
+      'المدثر',
+      'المزمل',
+      'الجن',
+      'نوح',
+      'المعارج',
+      'الحاقة',
+      'القلم',
+      'الملك'
+    ],
+    '7': [
+      'المعارج',
+      'الحاقة',
+      'القلم',
+      'الملك',
+      'التحريم',
+      'الطلاق',
+      'التغابن'
+    ],
+    '8': [
+      'التحريم',
+      'الطلاق',
+      'التغابن',
+      'المنافقون',
+      'الجمعة',
+      'الصف',
+      'الممتحنة'
+    ],
+    '9': [
+      'المنافقون',
+      'الجمعة',
+      'الصف',
+      'الممتحنة',
+      'الحشر',
+      'المجادلة'
+    ],
+    '10': [
+      'الحشر',
+      'المجادلة',
+      'الأحزاب (38-48)',
+      'النور (58-59)',
+      'الأنبياء (19-29)',
+      'الأعراف (194-198)',
+      'المائدة (90-93)',
+      'النساء (22-24)',
+      'آل عمران (159-164)',
+      'آل عمران (139-144)',
+      'آل عمران (102-105)',
+      'البقرة (186-187)'
+    ]
+  };
+
+  const versesBySurah = {
+    'المطففين': 36,
+    'الطارق': 17,
+    'الانشقاق': 25,
+    'البروج': 22,
+    'الانفطار': 19,
+    'المرسلات': 50,
+    'التكوير': 29,
+    'عبس': 42,
+    'النبأ': 40,
+    'النازعات': 46,
+    'الإنسان': 31,
+    'القيامة': 40,
+    'المدثر': 56,
+    'المزمل': 20,
+    'نوح': 28,
+    'الجن': 28,
+    'المعارج': 44,
+    'الحاقة': 52,
+    'القلم': 52,
+    'الملك': 30,
+    'التحريم': 12,
+    'الطلاق': 12,
+    'التغابن': 18,
+    'المنافقون': 11,
+    'الجمعة': 11,
+    'الصف': 14,
+    'الممتحنة': 13,
+    'الحشر': 24,
+    'المجادلة': 22,
+    'البقرة (186-187)': { from: 186, to: 187 },
+    'آل عمران (102-105)': { from: 102, to: 105 },
+    'آل عمران (139-144)': { from: 139, to: 144 },
+    'آل عمران (159-164)': { from: 159, to: 164 },
+    'النساء (22-24)': { from: 22, to: 24 },
+    'المائدة (90-93)': { from: 90, to: 93 },
+    'الأعراف (194-198)': { from: 194, to: 198 },
+    'الأنبياء (19-29)': { from: 19, to: 29 },
+    'النور (58-59)': { from: 58, to: 59 },
+    'الأحزاب (38-48)': { from: 38, to: 48 }
+  };
+
+function isRangeTaken(surah, from, to) {
+  return takenRanges[surah]?.some(range => !(to < range.from || from > range.to)) || false;
+}
+
+// Fill Surah Dropdown
+if (className && surahsByClass[className]) {
+  surahsByClass[className].forEach(surah => {
+    let from = 1, to;
+    const verses = versesBySurah[surah];
+    if (typeof verses === 'number') {
+      to = verses;
+    } else {
+      from = verses.from;
+      to = verses.to;
+    }
+
+    let allTaken = true;
+    for (let i = from; i <= to; i++) {
+      if (!isRangeTaken(surah, i, i)) {
+        allTaken = false;
+        break;
+      }
+    }
+
+    if (!allTaken) {
+      dropdown1.appendChild(new Option(surah, surah));
+    }
+  });
+}
+
+// Populate Ayahs
+dropdown1.addEventListener('change', () => {
+  const surah = dropdown1.value;
+  dropdown2.innerHTML = '<option value="">-- اختر --</option>';
+  dropdown3.innerHTML = '<option value="">-- اختر من الآية أولاً --</option>';
+  dropdown2.disabled = true;
+  dropdown3.disabled = true;
+
+  if (!surah) return;
+
+  let from = 1, to;
+  const verses = versesBySurah[surah];
+  if (typeof verses === 'number') to = verses;
+  else { from = verses.from; to = verses.to; }
+
+  for (let i = from; i <= to; i++) {
+    let available = false;
+    for (let j = i; j <= to; j++) {
+      if (!isRangeTaken(surah, i, j)) {
+        available = true;
+        break;
+      }
+    }
+    if (available) dropdown2.appendChild(new Option(`الآية ${i}`, i));
+  }
+  dropdown2.disabled = false;
+});
+
+dropdown2.addEventListener('change', () => {
+  const surah = dropdown1.value;
+  const fromAyah = parseInt(dropdown2.value);
+  dropdown3.innerHTML = '<option value="">-- اختر --</option>';
+  dropdown3.disabled = true;
+
+  if (!surah || isNaN(fromAyah)) return;
+
+  let to;
+  const verses = versesBySurah[surah];
+  if (typeof verses === 'number') to = verses;
+  else to = verses.to;
+
+  for (let i = fromAyah; i <= to; i++) {
+    if (!isRangeTaken(surah, fromAyah, i)) {
+      dropdown3.appendChild(new Option(`الآية ${i}`, i));
+    }
+  }
+  dropdown3.disabled = false;
+});
+</script>
+
+<%- include('../partials/footer') %>

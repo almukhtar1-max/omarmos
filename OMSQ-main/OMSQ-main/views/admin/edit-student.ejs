@@ -1,0 +1,33 @@
+<%- include('../partials/header') %>
+
+<div class="container mt-5">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h3 class="text-center">تعديل الطالب</h3>
+        </div>
+        <div class="card-body">
+            <form action="/admin/edit-student/<%= student._id %>" method="POST">
+                <div class="mb-3">
+                    <label class="form-label">الاسم</label>
+                    <input type="text" class="form-control" name="name" value="<%= student.name %>" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">رقم الهاتف</label>
+                    <input type="text" class="form-control" name="userId" value="<%= student.userId || '' %>">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">الصف الدراسي</label>
+                    <select class="form-select" name="className">
+                        <option value="">-- اختر الصف --</option>
+                        <% for (let i = 1; i <= 12; i++) { %>
+                            <option value="<%= i %>" <%= student.className == i ? 'selected' : '' %>><%= i %></option>
+                        <% } %>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-success w-100">تحديث</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>

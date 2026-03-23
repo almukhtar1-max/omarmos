@@ -1,0 +1,58 @@
+<%- include('../partials/header') %>
+
+<div class="container mt-5">
+  <div class="card shadow">
+    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+      <h4>تعيين الطلاب إلى المعلمين</h4>
+      <a href="/admin/dashboard" class="btn btn-success btn-sm">رجوع</a>
+    </div>
+    <div class="card-body">
+
+      <!-- Select Teacher -->
+      <form method="GET" action="/admin/assign-students" class="mb-4">
+        <label class="form-label">اختر المعلم:</label>
+        <select name="teacherName" class="form-select" onchange="this.form.submit()">
+          <option value="">-- اختر معلمًا --</option>
+          <% teachers.forEach(teacher => { %>
+            <option value="<%= teacher.name %>" <%= selectedTeacherName === teacher.name ? 'selected' : '' %>>
+              <%= teacher.name %>
+            </option>
+          <% }); %>
+        </select>
+      </form>
+
+      <% if (selectedTeacherName) { %>
+        <form method="POST" action="/admin/assign-students">
+          <input type="hidden" name="teacherName" value="<%= selectedTeacherName %>">
+
+          <% if (students.length === 0) { %>
+            <div class="alert alert-warning text-center">لا يوجد طلاب غير معينين أو معينين لهذا المعلم.</div>
+          <% } else { %>
+            <% students.forEach(student => { %>
+              <div class="form-check mb-2 form-switch">
+                <input
+                  class="form-check-input"
+                  type="checkbox"
+                  name="studentNames"
+                  id="s<%= student._id %>"
+                  value="<%= student.name %>"
+                  <%= assignedMap[student.name] === selectedTeacherName ? 'checked' : '' %>
+                >
+                <label class="form-check-label" for="s<%= student._id %>">
+                  <%= student.name %> <small class="text-muted">(<%= student.className || 'غير محدد' %>)</small>
+                </label>
+              </div>
+            <% }); %>
+            <button type="submit" class="btn btn-success w-100 mt-3">
+              <i class="fas fa-save me-2"></i>حفظ التعيينات
+            </button>
+          <% } %>
+        </form>
+      <% } else { %>
+        <div class="text-muted">يرجى اختيار معلم لعرض الطلاب وتعيينهم.</div>
+      <% } %>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

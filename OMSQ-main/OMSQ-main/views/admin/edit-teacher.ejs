@@ -1,0 +1,24 @@
+<%- include('../partials/header') %>
+
+<div class="container mt-5">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h3 class="text-center">تعديل المعلم</h3>
+        </div>
+        <div class="card-body">
+            <form action="/admin/edit-teacher/<%= teacher._id %>" method="POST">
+                <div class="mb-3">
+                    <label class="form-label">الاسم</label>
+                    <input type="text" class="form-control" name="name" value="<%= teacher.name %>" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">رقم الهاتف</label>
+                    <input type="text" class="form-control" name="userId" value="<%= teacher.userId || '' %>">
+                </div>
+                <button type="submit" class="btn btn-success w-100">تحديث</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>

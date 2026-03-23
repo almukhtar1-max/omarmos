@@ -1,0 +1,24 @@
+<%- include('../partials/header') %>
+<div class="container mt-5">
+    <div class="card shadow">
+        <div class="card-header bg-info text-white">
+            <h3 class="text-center">سجل ملاحظات الطالب</h3>
+        </div>
+        <div class="card-body">
+            <% notes.forEach(n => { %>
+                <div class="card mb-3">
+                    <div class="card-header">
+                        <strong class="colorme">التاريخ:</strong> <%= n.date.toLocaleDateString() %>
+                    </div>
+                    <div class="card-body">
+                        <blockquote class="blockquote mb-0">
+                            <p class="colorme"><%= n.notes %></p>
+                            <footer class="blockquote-footer colorme">المعلم: <cite><%= n.teacherName %></cite></footer>
+                        </blockquote>
+                    </div>
+                </div>
+            <% }); %>
+        </div>
+    </div>
+</div>
+<%- include('../partials/footer') %>

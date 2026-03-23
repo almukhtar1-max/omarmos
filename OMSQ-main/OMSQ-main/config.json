@@ -1,0 +1,9 @@
+{
+    "JWT_SECRET": "OMSQ@shihab",
+    "PORT": "11023",
+    "SESSION_SECRET": "OMSQ@shihab",
+    "MONGO_URI": "mongodb+srv://OMSQ:OMSQ@omsq.3tyvp.mongodb.net/omsq?retryWrites=true&w=majority",
+    "CLOUDINARY_CLOUD_NAME": "dsn4ypjdl",
+    "CLOUDINARY_API_KEY": "231249568633164",
+    "CLOUDINARY_API_SECRET": "9tNEaAect4dnHE8B5p-IvQaNwvs"
+} 

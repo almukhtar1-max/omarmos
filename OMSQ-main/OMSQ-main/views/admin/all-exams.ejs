@@ -1,0 +1,27 @@
+<%- include('../partials/header') %>
+
+<div class="container mt-5">
+  <h3 class="text-center mb-4">نتائج جميع الامتحانات</h3>
+
+  <% summary.forEach(student => { %>
+    <div class="card mb-4">
+      <div class="card-header bg-primary text-white">
+        <strong><%= student.studentName %></strong>
+      </div>
+      <div class="card-body">
+        <% student.exams.forEach(exam => { %>
+          <p>
+            <strong><%= exam.examName %>:</strong>
+            <% if (exam.mark !== null) { %>
+              <%= exam.mark %> من <%= exam.fullMark %>
+            <% } else { %>
+              <span class="text-muted">لا توجد درجة</span>
+            <% } %>
+          </p>
+        <% }) %>
+      </div>
+    </div>
+  <% }) %>
+</div>
+
+<%- include('../partials/footer') %>

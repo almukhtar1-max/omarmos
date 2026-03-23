@@ -1,0 +1,28 @@
+<%- include('../partials/header') %>
+<div class="container mt-5">
+  <h2 class="mb-4 text-center">نتائج الاختبارات - <%= studentName %></h2>
+
+  <% if (studentExams.length === 0) { %>
+    <div class="alert alert-info text-center">لم يتم تسجيل أي اختبار بعد.</div>
+  <% } else { %>
+    <table class="table table-bordered text-center">
+      <thead class="table-dark">
+        <tr>
+          <th class="colorme">اسم الاختبار</th>
+          <th class="colorme">علامتك</th>
+          <th class="colorme">العلامة الكاملة</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% studentExams.forEach(e => { %>
+          <tr>
+            <td class="colorme"><%= e.name %></td>
+            <td class="colorme"><strong><%= e.mark %></strong></td>
+            <td class="colorme"><%= e.total %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } %>
+</div>
+<%- include('../partials/footer') %>

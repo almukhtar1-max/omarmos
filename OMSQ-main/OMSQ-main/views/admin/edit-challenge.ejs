@@ -1,0 +1,140 @@
+<%- include('../partials/header') %>
+
+<div class="container mt-5">
+  <h2 class="mb-4 text-center">تعديل الملاحظة</h2>
+
+  <form method="POST" action="/admin/challenge/edit/<%= challenge._id %>">
+    <div class="mb-3">
+      <label class="form-label fw-bold">اسم الطالب:</label>
+      <input type="text" class="form-control" value="<%= challenge.studentName %>" disabled>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label fw-bold">المعلم:</label>
+      <input type="text" class="form-control" value="<%= challenge.teacherName %>" disabled>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label fw-bold">السورة:</label>
+      <input id="dropdown1" name="dropdown1" type="text" class="form-control" value="<%= challenge.dropdown1 %>" disabled>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">من الآية:</label>
+      <select id="dropdown2" name="dropdown2" class="form-select" required disabled">
+        <option value="">-- اختر السورة أولاً --</option>
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">إلى الآية:</label>
+      <select id="dropdown3" name="dropdown3" class="form-select" required disabled>
+        <option value="">-- اختر من الآية أولاً --</option>
+      </select>
+    </div>
+
+    <div class="text-center">
+      <button type="submit" class="btn btn-success"><i class="fas fa-save me-2"></i>حفظ التعديل</button>
+      <a href="/admin/challange-summary" class="btn btn-secondary ms-2">رجوع</a>
+    </div>
+  </form>
+</div>
+
+<script>
+  const className = "<%= selectedStudentClass || '7' %>";
+
+  const surahsByClass = {
+    '4': [
+      'الكهف'
+    ],
+    '5': [
+      'الكهف'
+    ],
+    '6': [
+      'الكهف'
+    ],
+    '7': [
+      'الكهف'
+    ],
+    '8': [
+      'الكهف'
+    ],
+    '9': [
+      'الكهف'
+    ],
+    '10': [
+      'الكهف'
+    ]
+  };
+
+  const versesBySurah = {
+      'الكهف': 110,
+  };
+
+  // Fill Surah Dropdown
+  if (className && surahsByClass[className]) {
+    surahsByClass[className].forEach(surah => {
+      const opt = new Option(surah, surah);
+      dropdown1.appendChild(opt);
+    });
+  }
+
+  dropdown1.addEventListener('change', () => {
+    const surah = dropdown1.value;
+    dropdown2.innerHTML = '<option value="">-- اختر --</option>';
+    dropdown3.innerHTML = '<option value="">-- اختر من الآية أولاً --</option>';
+    dropdown2.disabled = true;
+    dropdown3.disabled = true;
+
+    if (surah && versesBySurah[surah]) {
+      let from = 1, to;
+      if (typeof versesBySurah[surah] === 'number') {
+        to = versesBySurah[surah];
+      } else {
+        from = versesBySurah[surah].from;
+        to = versesBySurah[surah].to;
+      }
+
+      for (let i = from; i <= to; i++) {
+        // check if there's at least one valid range from i to i or greater
+        let isValid = false;
+        for (let j = i; j <= to; j++) {
+          if (!isRangeTaken(surah, i, j)) {
+            isValid = true;
+            break;
+          }
+        }
+        if (isValid) {
+          dropdown2.appendChild(new Option(`الآية ${i}`, i));
+        }
+      }
+      dropdown2.disabled = false;
+    }
+  });
+
+  dropdown2.addEventListener('change', () => {
+    const surah = dropdown1.value;
+    const fromAyah = parseInt(dropdown2.value);
+    dropdown3.innerHTML = '<option value="">-- اختر --</option>';
+    dropdown3.disabled = true;
+
+    if (surah && !isNaN(fromAyah) && versesBySurah[surah]) {
+      let to;
+      if (typeof versesBySurah[surah] === 'number') {
+        to = versesBySurah[surah];
+      } else {
+        to = versesBySurah[surah].to;
+      }
+
+      for (let i = fromAyah; i <= to; i++) {
+        if (!isRangeTaken(surah, fromAyah, i)) {
+          dropdown3.appendChild(new Option(`الآية ${i}`, i));
+        }
+      }
+      dropdown3.disabled = false;
+    }
+  });
+</script>
+
+
+<%- include('../partials/footer') %>

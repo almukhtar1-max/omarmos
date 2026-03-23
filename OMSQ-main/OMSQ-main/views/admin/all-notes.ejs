@@ -1,0 +1,51 @@
+<%- include('../partials/header') %>
+
+<div class="container mt-5">
+  <h2 class="mb-4 text-center">جميع الملاحظات</h2>
+
+  <% if (notes.length === 0) { %>
+    <div class="alert alert-info text-center">لا توجد ملاحظات حتى الآن.</div>
+  <% } else { %>
+    <div class="table-responsive">
+      <table class="table table-bordered table-hover text-center align-middle">
+        <thead class="table-dark">
+          <tr>
+            <th class="colorme">الطالب</th>
+            <th class="colorme">المعلم</th>
+            <th class="colorme">الملاحظة</th>
+            <th class="colorme">التاريخ</th>
+            <th class="colorme">تعديل / حذف</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% notes.forEach(note => { %>
+            <tr>
+              <td class="colorme"><%= note.studentName %></td>
+              <td class="colorme"><%= note.teacherName %></td>
+              <td class="align-middle colorme"><%= note.notes %></td>
+              <td class="colorme"><%= new Date(note.date).toLocaleDateString('ar-EG') %></td>
+              <td>
+              <div class="d-flex justify-content-center gap-2">
+                  <a href="/admin/all-notes/edit/<%= note._id %>" class="btn btn-sm btn-warning">
+                  <i class="fas fa-edit"></i>
+                  </a>
+                  <form action="/admin/all-notes/delete/<%= note._id %>" method="POST" onsubmit="return confirm('هل أنت متأكد من حذف هذه الملاحظة؟')">
+                  <button type="submit" class="btn btn-sm btn-danger">
+                      <i class="fas fa-trash-alt"></i>
+                  </button>
+                  </form>
+              </div>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+
+  <div class="text-center mt-4">
+    <a href="/admin/dashboard" class="btn btn-primary">العودة للوحة التحكم</a>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

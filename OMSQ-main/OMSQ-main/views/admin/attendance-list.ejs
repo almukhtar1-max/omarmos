@@ -1,0 +1,45 @@
+<%- include('../partials/header') %>
+<div class="container mt-5">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h3 class="text-center">سجل الحضور</h3>
+        </div>
+        <div class="card-body table-responsive">
+            <table class="table table-bordered table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th class="colorme align-items-center">الاسم / التاريخ</th>
+                        <% dates.forEach(date => { %>
+                            <th class="colorme"><%= new Date(date).toLocaleDateString('ar-EG') %></th>
+                        <% }); %>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% students.forEach(student => { %>
+                        <tr>
+                            <td class="colorme">
+                                <%= student.name %>
+                            </td>
+                            <% dates.forEach(date => { %>
+                                <td class="text-center colorme">
+                                    <% if (attendance[date][student.name] === 'present') { %>
+                                        <span class="badge bg-success">حاضر</span>
+                                    <% } else if (attendance[date][student.name] === 'late') { %>
+                                        <span class="badge bg-primary">متأخر</span>
+                                    <% } else if (attendance[date][student.name] === 'excused ') { %>
+                                        <span class="badge bg-primary">غائب بعذر</span>
+                                    <% } else if (attendance[date][student.name] === 'absent') { %>
+                                        <span class="badge bg-danger">غائب</span>
+                                    <% } else { %>
+                                        <span class="text-muted">-</span>
+                                    <% } %>
+                                </td>
+                            <% }); %>
+                        </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<%- include('../partials/footer') %>

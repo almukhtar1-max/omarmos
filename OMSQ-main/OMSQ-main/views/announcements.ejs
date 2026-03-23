@@ -1,0 +1,51 @@
+<%- include('./partials/header') %>
+
+<section class="announcements-page section-block pt-4">
+  <div class="container">
+    <h2 class="section-title mb-4">جميع الإعلانات</h2>
+
+    <% if (announcements.length > 0) { %>
+      <div class="row g-4">
+        <% announcements.forEach(a => { %>
+          <div class="col-lg-6">
+            <div class="card h-100 shadow-sm">
+              <% if (a.imageUrl) { %>
+                <img id="announcement-img-<%= a._id %>" src="<%= a.imageUrl %>" class="card-img-top" alt="صورة الإعلان">
+                <script>
+                  const baseUrl = window.location.origin;
+                  const imgEl = document.getElementById("announcement-img-<%= a._id %>");
+                  imgEl.onerror = () => {
+                    imgEl.src = `${baseUrl}/img/img.jpg`;
+                  };
+                </script>
+              <% } %>
+              <div class="card-body d-flex flex-column">
+                <h5 class="card-title mb-3"><%= a.title %></h5>
+                <p class="card-text flex-grow-1"><%= a.description %></p>
+                <div class="d-flex flex-wrap gap-2 mt-3">
+                  <a href="/announcement/<%= a._id %>" class="btn btn-primary">عرض الإعلان</a>
+                  <% if (user && user.role === "admin") { %>
+                    <form action="/admin/announcement/delete/<%= a._id %>" method="POST" onsubmit="return confirm('هل أنت متأكد أنك تريد حذف هذا الإعلان؟');">
+                      <button type="submit" class="btn btn-danger btn-sm">
+                        <i class="fas fa-trash-alt me-1"></i>حذف
+                      </button>
+                    </form>
+                  <% } %>
+                </div>
+              </div>
+            </div>
+          </div>
+        <% }); %>
+      </div>
+    <% } else { %>
+      <div class="card shadow-sm">
+        <div class="card-body text-center py-5">
+          <h5 class="mb-2">لا توجد إعلانات حالياً</h5>
+          <p class="text-muted mb-0">سيتم عرض أي إعلان جديد هنا مباشرة.</p>
+        </div>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<%- include('./partials/footer') %>

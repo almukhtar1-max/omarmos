@@ -1,0 +1,17 @@
+<%- include('../partials/header') %>
+<div class="container mt-5">
+  <h2 class="mb-4">إضافة اختبار جديد</h2>
+
+  <form method="POST" action="/admin/exams/add">
+    <div class="mb-3">
+      <label class="form-label">اسم الاختبار:</label>
+      <input type="text" name="name" class="form-control" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">أعلى علامة:</label>
+      <input type="number" name="totalMark" class="form-control" required min="1" step="1">
+    </div>
+    <button type="submit" class="btn btn-primary w-100">إنشاء الاختبار</button>
+  </form>
+</div>
+<%- include('../partials/footer') %>

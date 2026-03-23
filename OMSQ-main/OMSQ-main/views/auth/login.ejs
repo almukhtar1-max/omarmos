@@ -1,0 +1,63 @@
+<%- include('../partials/header') %>
+
+<div class="container py-5">
+  <div class="row g-4 justify-content-center align-items-stretch">
+    <div class="col-lg-5">
+      <div class="card auth-side-card shadow h-100">
+        <div class="card-body p-4 p-lg-5">
+          <div class="feature-icon"><i class="fas fa-mosque"></i></div>
+          <h4 class="mb-3">مرحبًا بكم في المنصة</h4>
+          <p class="mb-4">واجهة موحدة لإدارة الحضور، متابعة التقدم، الملاحظات، والإعلانات بطريقة واضحة وسريعة.</p>
+          <ul class="list-unstyled mb-0">
+            <li class="mb-2"><i class="fas fa-check-circle me-2"></i>واجهة عربية سلسة وسهلة الاستخدام.</li>
+            <li class="mb-2"><i class="fas fa-check-circle me-2"></i>متابعة مباشرة للطالب والمعلم والإدارة.</li>
+            <li><i class="fas fa-check-circle me-2"></i>توثيق منظم لكل نشاط تعليمي.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-6">
+      <div class="card auth-card shadow h-100">
+        <div class="card-header text-white">
+          <h3 class="text-center mb-0">تسجيل الدخول</h3>
+        </div>
+        <div class="card-body p-4">
+          <% if (typeof error !== "undefined" && error) { %>
+            <div class="alert alert-danger">
+              <%= error %>
+            </div>
+          <% } %>
+
+          <form action="/login" method="POST">
+            <div class="mb-3">
+              <label for="userId" class="form-label">رقم المستخدم / رقم الهاتف</label>
+              <input type="text" class="form-control" id="userId" name="userId" required>
+            </div>
+            <div class="mb-3">
+              <label for="password" class="form-label">كلمة المرور (اتركها فارغة إن كنت طالبًا)</label>
+              <input type="password" class="form-control" id="password" name="password">
+            </div>
+            <button type="submit" class="btn btn-primary w-100">دخول</button>
+          </form>
+
+          <% if (typeof students !== "undefined" && students.length > 0) { %>
+            <div class="mt-4">
+              <h5 class="mb-3">دخول سريع للطلاب</h5>
+              <div class="student-quick-login">
+                <% students.forEach(s => { %>
+                  <form action="/student-login" method="POST">
+                    <input type="hidden" name="name" value="<%= s.name %>">
+                    <button type="submit" class="btn btn-outline-success w-100"><%= s.name %></button>
+                  </form>
+                <% }); %>
+              </div>
+            </div>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

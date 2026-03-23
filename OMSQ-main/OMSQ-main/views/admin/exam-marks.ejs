@@ -1,0 +1,22 @@
+<%- include('../partials/header') %>
+<div class="container mt-5">
+  <h2><%= exam.name %> - العلامة الكاملة: <%= exam.totalMark %></h2>
+
+  <form method="POST">
+    <ul class="list-group mt-4">
+      <% students.forEach(student => { %>
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          <span><%= student.name %></span>
+          <select name="<%= student.name %>" class="form-select w-25">
+            <% for (let i = 0; i <= exam.totalMark; i= i+0.5) { %>
+              <option value="<%= i %>" <%= resultMap[student.name] === i ? 'selected' : '' %>><%= i %></option>
+            <% } %>
+          </select>
+        </li>
+      <% }) %>
+    </ul>
+
+    <button type="submit" class="btn btn-success mt-4 w-100">حفظ العلامات</button>
+  </form>
+</div>
+<%- include('../partials/footer') %>

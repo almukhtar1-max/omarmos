@@ -1,0 +1,24 @@
+<%- include('../partials/header') %>
+<div class="container mt-5">
+  <div class="card shadow">
+    <div class="card-header bg-success text-white">إنشاء إعلان جديد</div>
+    <div class="card-body">
+      <form action="/admin/create-announcement" method="POST" enctype="multipart/form-data">
+        <div class="mb-3">
+          <label>العنوان</label>
+          <input type="text" name="title" class="form-control" required>
+        </div>
+        <div class="mb-3">
+          <label>الوصف</label>
+          <textarea name="description" class="form-control" rows="4" required></textarea>
+        </div>
+        <div class="mb-3">
+          <label>الصورة</label>
+          <input type="file" name="image" accept="image/*" class="form-control">
+        </div>
+        <button type="submit" class="btn btn-success w-100">نشر الإعلان</button>
+      </form>
+    </div>
+  </div>
+</div>
+<%- include('../partials/footer') %>

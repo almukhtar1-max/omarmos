@@ -1,0 +1,220 @@
+<%- include('../partials/header') %>
+<div class="container mt-5">
+  <div class="card shadow">
+    <div class="card-header bg-success text-white">
+      <h3 class="text-center">تسجيل التقدم الدراسي</h3>
+    </div>
+    <div class="card-body">
+      <!-- Select Student -->
+      <form action="/admin/challange/" method="GET" class="mb-4">
+        <div class="mb-3">
+          <label class="form-label">اختر الطالب لعرض التقدم:</label>
+          <select name="student" class="form-select" onchange="this.form.submit()">
+            <option value="">-- اختر طالباً --</option>
+            <% students.forEach(student => { %>
+              <option value="<%= student.name %>" <%= student.name === selectedStudentName ? 'selected' : '' %>>
+                <%= student.name %>
+              </option>
+            <% }); %>
+          </select>
+        </div>
+      </form>
+
+      <% if (selectedStudentName) { %>
+
+        <%
+          // Build takenRanges from studenttakenRanges using dropdown fields
+          const takenRanges = {};
+          studentChallenge.forEach(entry => {
+            const surah = entry.dropdown1;
+            const from = parseInt(entry.dropdown2, 10);
+            const to = parseInt(entry.dropdown3, 10);
+            if (surah && !isNaN(from) && !isNaN(to)) {
+              if (!takenRanges[surah]) takenRanges[surah] = [];
+              takenRanges[surah].push({ from, to });
+            }
+          });
+        %>
+
+        <!-- Progress Form -->
+        <form action="/admin/challange/" method="POST">
+          <input type="hidden" name="studentName" value="<%= selectedStudentName %>">
+
+          <div class="mb-3">
+            <label class="form-label">اختر السورة:</label>
+            <select id="dropdown1" name="dropdown1" class="form-select" required>
+              <option value="">-- اختر --</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">من الآية:</label>
+            <select id="dropdown2" name="dropdown2" class="form-select" required disabled>
+              <option value="">-- اختر السورة أولاً --</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">إلى الآية:</label>
+            <select id="dropdown3" name="dropdown3" class="form-select" required disabled>
+              <option value="">-- اختر من الآية أولاً --</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">اختر التقييم (1 - 10):</label>
+            <select name="rating" class="form-select" required>
+              <option value="">-- اختر --</option>
+              <% [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].forEach(num => { %>
+                <option value="<%= num %>"><%= num %></option>
+              <% }); %>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">ملاحظات إضافية (اختياري):</label>
+            <textarea class="form-control" name="challenge" rows="4"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-success w-100">إضافة التقدم</button>
+        </form>
+
+        <h5 class="text-secondary text-center mb-3">
+          سجل التحديات السابق لـ <span class="colorme"><%= selectedStudentName %></span>
+        </h5>
+
+        <% if (studentChallenge.length > 0) { %>
+          <ul class="list-group">
+            <% studentChallenge.forEach(entry => { %>
+              <li class="list-group-item d-flex justify-content-between align-items-start">
+                <div>
+                  <div class="colorme"><strong>المعلم:</strong> <%= entry.teacherName %></div>
+                  <div class="colorme"><strong>التاريخ:</strong> <%= new Date(entry.date).toLocaleString('ar-EG') %></div>
+                  <div class="colorme"><strong>السورة:</strong> <%= entry.dropdown1 %></div>
+                  <div class="colorme"><strong>من الآية:</strong> <%= entry.dropdown2 %> <strong>إلى:</strong> <%= entry.dropdown3 %></div>
+                  <div class="colorme"><strong>التقييم:</strong> <%= entry.rating %></div>
+
+                  <% if (entry.challenge) { %>
+                    <div class="colorme text-muted"><strong>ملاحظات:</strong> <%= entry.challenge %></div>
+                  <% } %>
+                </div>
+
+                <% if (user.role === 'admin') { %>
+                  <form action="/admin/challange/delete/<%= entry._id %>" method="POST" onsubmit="return confirm('هل أنت متأكد أنك تريد حذف هذا التحدي؟');">
+                    <button type="submit" class="btn btn-danger btn-sm ms-2">حذف</button>
+                  </form>
+                <% } %>
+              </li>
+            <% }); %>
+          </ul>
+        <% } else { %>
+          <div class="alert alert-info text-center">لا يوجد تحديات مسجلة لهذا الطالب بعد.</div>
+        <% } %>
+
+      <% } %>
+    </div>
+  </div>
+</div>
+
+<script>
+  const className = "<%= selectedStudentClass || '' %>";
+  const takenRanges = <%- JSON.stringify(takenRanges) %>;
+
+  const surahsByClass = {
+    '4': [
+      'الكهف'
+    ],
+    '5': [
+      'الكهف'
+    ],
+    '6': [
+      'الكهف'
+    ],
+    '7': [
+      'الكهف'
+    ],
+    '8': [
+      'الكهف'
+    ],
+    '9': [
+      'الكهف'
+    ],
+    '10': [
+      'الكهف'
+    ]
+  };
+
+  const versesBySurah = {
+      'الكهف': 110,
+  };
+
+  function isRangeTaken(surah, from, to) {
+    if (!takenRanges[surah]) return false;
+    return takenRanges[surah].some(range => !(to < range.from || from > range.to));
+  }
+
+  // Fill Surah Dropdown
+  if (className && surahsByClass[className]) {
+    surahsByClass[className].forEach(surah => {
+      const opt = new Option(surah, surah);
+      dropdown1.appendChild(opt);
+    });
+  }
+
+  dropdown1.addEventListener('change', () => {
+    const surah = dropdown1.value;
+    dropdown2.innerHTML = '<option value="">-- اختر --</option>';
+    dropdown3.innerHTML = '<option value="">-- اختر من الآية أولاً --</option>';
+    dropdown2.disabled = true;
+    dropdown3.disabled = true;
+
+    if (surah && versesBySurah[surah]) {
+      let from = 1, to;
+      if (typeof versesBySurah[surah] === 'number') {
+        to = versesBySurah[surah];
+      } else {
+        from = versesBySurah[surah].from;
+        to = versesBySurah[surah].to;
+      }
+
+      for (let i = from; i <= to; i++) {
+        // check if there's at least one valid range from i to i or greater
+        let isValid = false;
+        for (let j = i; j <= to; j++) {
+          if (!isRangeTaken(surah, i, j)) {
+            isValid = true;
+            break;
+          }
+        }
+        if (isValid) {
+          dropdown2.appendChild(new Option(`الآية ${i}`, i));
+        }
+      }
+      dropdown2.disabled = false;
+    }
+  });
+
+  dropdown2.addEventListener('change', () => {
+    const surah = dropdown1.value;
+    const fromAyah = parseInt(dropdown2.value);
+    dropdown3.innerHTML = '<option value="">-- اختر --</option>';
+    dropdown3.disabled = true;
+
+    if (surah && !isNaN(fromAyah) && versesBySurah[surah]) {
+      let to;
+      if (typeof versesBySurah[surah] === 'number') {
+        to = versesBySurah[surah];
+      } else {
+        to = versesBySurah[surah].to;
+      }
+
+      for (let i = fromAyah; i <= to; i++) {
+        if (!isRangeTaken(surah, fromAyah, i)) {
+          dropdown3.appendChild(new Option(`الآية ${i}`, i));
+        }
+      }
+      dropdown3.disabled = false;
+    }
+  });
+</script>
+<%- include('../partials/footer') %>

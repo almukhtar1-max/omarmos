@@ -1,0 +1,28 @@
+<%- include('../partials/header') %>
+
+<div class="container mt-5">
+  <h2 class="mb-4 text-center">ملخص التقدم الدراسي</h2>
+  <p class="text-center text-muted">
+    عدد الطلاب: <%= summary ? Object.keys(summary).length : 0 %>
+  </p>
+
+
+  <% Object.entries(summary).forEach(([studentName, data]) => { %>
+    <div class="card mb-4">
+      <div class="card-header bg-primary text-white">
+        <h5 class="mb-0"><%= studentName %> (<%= data.student?.className || 'بدون صف' %>)</h5>
+      </div>
+      <% if (data.statuses && Object.keys(data.statuses).length > 0) { %>
+        <div class="card-body">
+          <% Object.entries(data.statuses).forEach(([surah, stat]) => { %>
+            <div style="color: <%= stat.color || '#000' %>; font-weight: bold; margin-bottom: 6px;">
+              <%= surah %>: <%= stat.text || 'لا يوجد تقييم' %>
+            </div>
+          <% }); %>
+        </div>
+      <% } %>
+    </div>
+  <% }); %>
+</div>
+
+<%- include('../partials/footer') %>

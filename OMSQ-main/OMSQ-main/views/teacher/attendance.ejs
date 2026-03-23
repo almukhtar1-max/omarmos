@@ -1,0 +1,39 @@
+<%- include('../partials/header') %>
+<div class="container mt-5">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h3 class="text-center">تسجيل الحضور والغياب</h3>
+        </div>
+        <div class="card-body">
+            <form action="/teacher/attendance" method="POST">
+
+                <div class="mb-4">
+                    <h5 class="text-secondary mb-3"><i class="fas fa-users me-2"></i>الطلاب</h5>
+                    <% students.forEach(student => { %>
+                        <div class="form-check form-switch row mb-2 align-items-center">
+                            <div class="col-6">
+                                <input 
+                                    class="form-check-input" 
+                                    type="checkbox" 
+                                    id="status_<%= student.name %>" 
+                                    name="status_<%= student.name %>" 
+                                    value="present">
+                            </div>
+                                <label class="form-check-label" for="status_<%= student.name %>">
+                                    <div class="col-6" style="line-height: 2.5;">
+                                        <span class="fw-bold"><%= student.name %></span>
+                                        <small class="text-muted">(<%= student.userId %>)</small>
+                                    </div>
+                                </label>
+                        </div>
+                    <% }); %>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">
+                    <i class="fas fa-save me-2"></i>حفظ الحضور
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+<%- include('../partials/footer') %>

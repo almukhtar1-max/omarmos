@@ -1,0 +1,22 @@
+<%- include('../partials/header') %>
+
+<div class="container mt-5">
+  <h2 class="mb-4 text-center">ملخص التقدم الدراسي</h2>
+
+  <% Object.entries(summary).forEach(([studentName, data]) => { %>
+    <div class="card mb-4">
+      <div class="card-header bg-primary text-white">
+        <h5 class="mb-0"><%= studentName %></h5>
+      </div>
+      <div class="card-body">
+        <% Object.entries(data.statuses).forEach(([surah, stat]) => { %>
+          <div style="color: <%= stat.color %>; font-weight: bold; margin-bottom: 6px;">
+            <%= surah %>: <%= stat.text %>
+          </div>
+        <% }); %>
+      </div>
+    </div>
+  <% }); %>
+</div>
+
+<%- include('../partials/footer') %>

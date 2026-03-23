@@ -1,0 +1,47 @@
+<%- include('../partials/header') %>
+<div class="container mt-5">
+    <div class="card shadow">
+        <div class="card-header bg-success text-white">
+            <h3 class="text-center">تسجيل الملاحظات</h3>
+        </div>
+        <div class="card-body">
+            <form action="/teacher/notes" method="GET" class="mb-4">
+                <div class="mb-3">
+                    <label class="form-label">اختر الطالب لعرض الملاحظات:</label>
+                    <select name="student" class="form-select" onchange="this.form.submit()">
+                        <option value="">-- اختر طالباً --</option>
+                        <% students.forEach(student => { %>
+                            <option value="<%= student.name %>" <%= student.name === selectedStudentName ? 'selected' : '' %>><%= student.name %></option>
+                        <% }); %>
+                    </select>
+                </div>
+            </form>
+
+            <% if (selectedStudentName) { %>
+                <form action="/teacher/notes" method="POST">
+                    <input type="hidden" name="studentName" value="<%= selectedStudentName %>">
+                    <div class="mb-3">
+                        <label class="form-label">ملاحظات :</label>
+                        <textarea class="form-control" name="notes" rows="4" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100">إضافة الملاحظات</button>
+                </form>
+
+                <hr class="my-4">
+                <h5 class="text-secondary text-center mb-3">سجل الملاحظات السابق لـ <span class="colorme"><%= selectedStudentName %></span></h5>
+                <% if (studentNotes.length > 0) { %>
+                    <ul class="list-group">
+                        <% studentNotes.forEach(entry => { %>
+                            <li class="list-group-item">
+                                <div class="colorme"><strong>ملاحظات:</strong> <%= entry.notes %></div>
+                            </li>
+                        <% }); %>
+                    </ul>
+                <% } else { %>
+                    <div class="alert alert-info text-center">لا يوجد ملاحظات مسجله لهذا الطالب بعد.</div>
+                <% } %>
+            <% } %>
+        </div>
+    </div>
+</div>
+<%- include('../partials/footer') %>

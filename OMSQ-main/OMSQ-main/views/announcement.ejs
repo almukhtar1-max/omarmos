@@ -1,0 +1,27 @@
+<%- include('./partials/header') %>
+
+<section class="announcement-page section-block pt-4">
+  <div class="container">
+    <div class="card shadow">
+      <% if (announcement.imageUrl) { %>
+        <img id="announcement-page-img" src="<%= announcement.imageUrl %>" class="card-img-top" alt="صورة الإعلان">
+        <script>
+          const baseUrl = window.location.origin;
+          const markaz = document.getElementById("announcement-page-img");
+          markaz.onerror = () => {
+            markaz.src = `${baseUrl}/img/img.jpg`;
+          };
+        </script>
+      <% } %>
+      <div class="card-body p-4 p-lg-5">
+        <h2 class="mb-3"><%= announcement.title %></h2>
+        <p class="lead mb-4"><%= announcement.description %></p>
+        <a href="/announcements" class="btn btn-outline-primary">
+          <i class="fas fa-arrow-right me-1"></i>العودة إلى جميع الإعلانات
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('./partials/footer') %>

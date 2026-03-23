@@ -1,0 +1,177 @@
+<%- include('../partials/header') %>
+<div class="container mt-5">
+
+<div class="card mb-4">
+    <div class="card-body">
+        <a href="/admin/attendance" class="btn btn-primary w-100">
+            <i class="fas fa-clipboard-check me-2"></i> تسجيل الحضور
+        </a>
+    </div>
+    <div class="card-body">
+        <a href="/admin/absents" class="btn btn-primary w-100">
+            <i class="fas fa-clipboard-check me-2"></i> تسجيل الحضور المتأخر
+        </a>
+    </div>
+    <div class="card-body">
+        <a href="/admin/excused" class="btn btn-primary w-100">
+            <i class="fas fa-clipboard-check me-2"></i> تسجيل الغياب بعذر
+        </a>
+    </div>
+    <div class="card-body">
+        <a href="/admin/attendance-list" class="btn btn-primary w-100">
+            <i class="fas fa-clipboard-list me-2"></i> سجل الحضور
+        </a>
+    </div>
+</div>
+<div class="card mb-4">
+    <div class="card-body">
+        <a href="/admin/progress" class="btn btn-info w-100">
+            <i class="fas fa-clipboard-check me-2"></i> تسجيل التقدم
+        </a>
+    </div>
+    <div class="card-body">
+        <a href="/admin/progress-summary" class="btn btn-info w-100">
+            <i class="fas fa-clipboard-list me-2"></i> كل التقدم
+        </a>
+    </div>
+</div>
+<div class="card mb-4">
+    <div class="card-body">
+        <a href="/admin/notes" class="btn btn-success w-100">
+            <i class="fas fa-clipboard-check me-2"></i> تسجيل الملاحظات
+        </a>
+    </div>
+    <div class="card-body">
+        <a href="/admin/all-notes" class="btn btn-success w-100 my-2">
+            <i class="fas fa-clipboard-list me-2"></i> جميع الملاحظات
+        </a>
+    </div>
+</div>
+<div class="card mb-4">
+    <div class="card-body">
+        <a href="/admin/exams" class="btn btn-success w-100">
+            <i class="fas fa-clipboard-check me-2"></i> الاختبارات
+        </a>
+    </div>
+    <div class="card-body">
+        <a href="/admin/all-exams" class="btn btn-success w-100">
+            <i class="fas fa-clipboard-check me-2"></i> جميع الاختبارات
+        </a>
+    </div>
+</div>
+<div class="card mb-4">
+    <div class="card-body">
+        <a href="/admin/challange" class="btn btn-warning w-100">
+            <i class="fas fa-clipboard-check me-2"></i> مسابقة سورة الكهف
+        </a>
+    </div>
+    <div class="card-body">
+        <a href="/admin/challange-summary" class="btn btn-warning w-100">
+            <i class="fas fa-clipboard-list me-2"></i> كل المسابقة
+        </a>
+    </div>
+</div>
+<div class="card mb-4">
+    <div class="card-body">
+        <a href="/admin/create-announcement" class="btn btn-danger w-100 my-2">
+            <i class="fas fa-clipboard-list me-2"></i> انشاء اعلان 📢
+        </a>
+    </div>
+    <div class="card-body">
+        <a href="/announcements" class="btn btn-danger w-100 my-2">
+            <i class="fas fa-clipboard-list me-2"></i> عرض الإعلانات 📢
+        </a>
+    </div>
+</div>
+<div class="card mb-4">
+    <div class="card-body">
+        <a href="/admin/assign-students" class="btn btn-primary w-100 my-2">
+            <i class="fas fa-clipboard-list me-2"></i> فرز الطلاب
+        </a>
+    </div>
+    <div class="card-body">
+        <a href="/admin/cards/dashboard" class="btn btn-primary w-100 my-2">
+            <i class="fas fa-clipboard-list me-2"></i> لوحات بطاقات الطلاب
+        </a>
+    </div>
+    <div class="card-body">
+        <a href="/admin/payments" class="btn btn-primary w-100 my-2">
+            <i class="fas fa-clipboard-list me-2"></i> حالة الدفع
+        </a>
+    </div>
+</div>
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card shadow">
+                <div class="card-header bg-success text-white">
+                    <h5 class="text-center">إدارة المعلمين</h5>
+                </div>
+                <div class="card-body">
+                    <a href="/admin/create-teacher" class="btn btn-success w-100 mb-3">إضافة معلم جديد</a>
+                    <h6>قائمة المعلمين:</h6>
+                      <ul class="list-group">
+                       <% teachers.forEach(teacher => { %>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="fw-bold"><%= teacher.name %></span>
+                                    <small class="text-muted">(<%= teacher.userId %>)</small>
+                                </div>
+                                <span class="badge bg-success">معلم</span>
+                                <span>
+                                    <a href="/admin/edit-teacher/<%= teacher._id %>" class="btn btn-warning btn-sm">تعديل</a>
+                                  <form action="/admin/delete-user" method="POST" onsubmit="return confirm('هل أنت متأكد أنك تريد حذف هذا المعلم؟');">
+                                      <input type="hidden" name="name" value="<%= teacher.name %>">
+                                      <button type="submit" class="btn btn-danger btn-sm">حذف</button>
+                                  </form>
+                              </span>        
+                            </li>
+                        <% }); %>
+                      </ul>
+                </div>
+            </div>
+        </div>
+                        <!-- إضافة قسم الطلاب -->
+<div class="col-md-8">
+  <div class="card shadow">
+      <div class="card-header bg-info text-white d-flex justify-content-between">
+          <h5>قائمة الطلاب</h5>
+          <a href="/admin/create-student" class="btn btn-dropdown">إضافة طالب</a>
+      </div>
+      <div class="card-body">
+          <table class="table">
+              <thead>
+                  <tr>
+                      <th class="colorme">الاسم</th>
+                      <th class="colorme">الصف</th>
+                      <th class="colorme">المعرف</th>
+                      <th class="colorme">الإجراءات</th>
+                  </tr>
+              </thead>
+              <tbody>
+                  <% students.forEach(student => { %>
+                      <tr>
+                          <td class="colorme"><%= student.name %></td>
+                          <td class="colorme"><%= student.className || 'غير محدد' %></td>
+                          <td class="colorme"><%= student.userId || 'add phone number' %></td>
+                          <td class="colorme">
+                            <a href="/admin/edit-student/<%= student._id %>" class="btn btn-warning btn-sm">تعديل</a>
+                              <form action="/admin/delete-user" method="POST" onsubmit="return confirm('هل أنت متأكد أنك تريد حذف هذا الطالب؟');">
+                                  <input type="hidden" name="name" value="<%= student.name %>">
+                                  <button type="submit" class="btn btn-danger btn-sm">حذف</button>
+                              </form>
+                          </td>
+                      </tr>
+                  <% }); %>
+              </tbody>
+          </table>
+          <form action="/admin/upload-students" method="POST" enctype="multipart/form-data">
+    <h3 class="colorme">تحميل ملف Excel لإضافة طلاب</h3>
+    <input class="colorme" type="file" name="file" accept=".xlsx, .xls" required />
+    <button type="submit">رفع الملف</button>
+</form> 
+      </div>
+  </div>
+</div>
+    </div>
+</div>
+<%- include('../partials/footer') %>

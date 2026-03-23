@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>جميع البطاقات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/cards.css">
+</head>
+<body class="cards-shell">
+  <div class="cards-wrapper">
+    <div class="cards-panel">
+      <h1 class="cards-title">جميع البطاقات</h1>
+      <p class="cards-subtitle">عرض شامل لكل بطاقات الطلاب مع الرصيد الحالي لكل بطاقة.</p>
+
+      <div class="cards-table-wrap">
+        <table class="cards-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>UID</th>
+              <th>الاسم</th>
+              <th>الرصيد (ريال)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% cards.forEach((card, index) => { %>
+              <tr>
+                <td><span class="cards-badge"><%= index + 1 %></span></td>
+                <td><%= card.uid %></td>
+                <td><%= card.name %></td>
+                <td><strong><%= card.balance.toFixed(2) %></strong></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="cards-back">
+        <a href="/admin/cards/dashboard">← العودة إلى لوحة البطاقات</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
